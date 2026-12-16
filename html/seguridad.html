@@ -102,16 +102,17 @@ riesgo que todavía permanece, el <strong>riesgo residual</strong>.</p>
 <table class="tabla-datos"><thead><tr><th>Riesgo</th><th>K1 cerrada (para comparar)</th><th>K1 abierta, como imprimimos el PLA</th><th>Control que lo sustituye</th></tr></thead><tbody>
 <tr><td>Boquilla y cama calientes</td><td>la carcasa reduce el acceso, no elimina el calor</td><td>la zona caliente queda al alcance de la mano</td><td>no tocar; dejar enfriar y retirar la pieza solo con mi autorización (procedimiento)</td></tr>
 </tbody></table>
-<div class="marco marco-actividad"><p class="marco-titulo">Checklist de seguridad</p><p>Descarga e imprime el <a href="../content/resources/checklist_seguridad_k1.pdf" target="_blank" rel="noopener">checklist de seguridad de la K1</a>: es una sola hoja. Rellénalo de pie, delante de la impresora mientras imprime, con lo que ves en la máquina y no con lo que dicen estos apuntes. La hoja rellena, fotografiada o escaneada, va en tu memoria del prototipo.</p></div>
+<p>Cuando queda un riesgo residual, el EPI se elige mirando <strong>qué parte del cuerpo está expuesta y a qué</strong>. Gafas, si pueden saltar trozos. Guantes, según el peligro: los que protegen de los cortes no protegen del calor, y al revés. Mascarilla filtrante de tipo FFP2, para el polvo; no retiene los vapores. Y ningún guante sirve para acercar la mano a una pieza en movimiento, porque puede engancharse.</p>
+<div class="marco marco-actividad"><p class="marco-titulo">Checklist de seguridad</p><p>Te doy en papel el <a href="../content/resources/checklist_seguridad_k1.pdf" target="_blank" rel="noopener">checklist de seguridad de la K1</a>: es una sola hoja. Rellénalo de pie, delante de la impresora mientras imprime, con lo que ves en la máquina y no con lo que dicen estos apuntes. Cada control que propongas lleva su escalón, como en la fila resuelta de la tabla. Si no sabes adónde va un residuo en el taller, pregúntamelo. La hoja rellena, fotografiada o escaneada, va en tu memoria del prototipo.</p></div>
 <h3>Emisiones, limpieza y acabado</h3>
 <p>La impresión por extrusión puede emitir <strong>partículas ultrafinas</strong> y
 <strong>compuestos orgánicos volátiles</strong>; la cantidad y composición cambian con
 material, colorantes, temperatura, equipo y operación. Que el PLA suela resultar más sencillo
 de usar no autoriza a tratarlo como «sin emisiones». Se emplean materiales autorizados,
-temperaturas del perfil, ventilación adecuada y el menor tiempo de presencia necesario. No se
+temperaturas del perfil, el aula ventilada y el menor tiempo de presencia necesario. No se
 anula un control colectivo usando solo mascarilla.</p>
 <p>El lijado y corte pueden generar polvo, fragmentos o bordes cortantes. Se trabaja con la
-pieza fría, útil adecuado, sujeción estable y limpieza que no vuelva a dispersar el polvo. Los
+pieza fría y bien sujeta, con la herramienta que te indique, y el polvo se recoge con un paño húmedo, sin soplar. Los
 residuos se separan según la ruta real disponible: una pieza con adhesivo, mezcla de materiales
 o suciedad no se convierte en reciclable por llevar el símbolo del polímero.</p>
 <div class="microcaso"><h3>Incidente · pieza que se despega</h3><p>El peligro no se controla
@@ -119,9 +120,15 @@ metiendo la mano para sujetarla. Se detiene mediante el procedimiento seguro, se
 distancia a zonas calientes y móviles, se avisa y se deja enfriar. Después se investigan cama,
 primera capa, limpieza, orientación y perfil. La acción correctiva actúa sobre la causa; el EPI
 no compensa un procedimiento inseguro.</p></div>
-<div class="marco marco-formula"><p class="marco-titulo">Ante una incidencia</p><p><strong>Detén si es seguro hacerlo, aléjate, avisa y no improvises.</strong> Humo, llama, olor anormal persistente, cable dañado, atasco o desprendimiento requieren que me avises de inmediato.</p></div>
+<div class="marco marco-formula"><p class="marco-titulo">Ante una incidencia</p><p><strong>Detén si es seguro hacerlo, aléjate, avisa y no improvises.</strong> Es seguro solo si puedes pararla desde la pantalla, sin meter la mano en la máquina ni acercarte al humo. Si dudas, no la toques. Humo, llama, olor anormal persistente, cable dañado, atasco o desprendimiento requieren que me avises de inmediato.</p></div>
 <div class="marco marco-nota"><p class="marco-titulo">Entrenamiento formativo</p><p>Aplica la jerarquía a un incidente. Propón primero eliminación, después protección colectiva, procedimiento y, solo para el riesgo residual, EPI. Compara qué barrera aporta la K1 con la puerta y la tapa cerradas, cuál desaparece al abrirla como la usamos con el PLA y qué control la sustituye.</p></div>
-<div class="marco marco-actividad"><p class="marco-titulo">Cierre de Prototipo impreso en 3D</p><p>Reúne STL, ficha de laminado, captura de Preview, validación del G-code, fotografía de la pieza, control dimensional, el checklist de seguridad rellenado delante de la K1 (fotografiado o escaneado) y una mejora para una segunda iteración. Súbelo todo a la tarea <strong>Prototipo impreso en 3D</strong>: admite varios archivos, así que no hace falta comprimirlos.</p></div>
+<h3>Una mejora para la segunda iteración</h3>
+<p>Una segunda iteración es volver a fabricar la pieza cambiando algo para que salga mejor. Tu propuesta tiene que decir tres cosas:</p>
+<ul><li><strong>De qué dato sale.</strong> Busca en este orden: una cota no conforme, un defecto de la inspección y, si todo ha salido bien, el tiempo o la masa de tu laminado.</li>
+<li><strong>Qué cambias.</strong> Una sola cosa, con su valor: una medida del modelo, la orientación o un ajuste del laminado que dependa del proceso.</li>
+<li><strong>Qué esperas conseguir y cómo lo comprobarías,</strong> con un número o con una prueba.</li></ul>
+<div class="microcaso"><h3>Ejemplo · un gancho para colgar un abrigo</h3><p>«Impreso de pie, se ha partido entre dos capas al colgarle 3 kg. Lo imprimiré tumbado, para que la carga vaya a lo largo de los cordones. Espero que aguante 5 kg: lo comprobaré colgando una garrafa de 5 litros de agua». En cambio, «imprimir con más calidad» no es una mejora: no dice qué cambia ni cómo se sabría si ha funcionado.</p></div>
+<div class="marco marco-actividad"><p class="marco-titulo">Cierre de Prototipo impreso en 3D</p><p>Termina el documento <strong>memoria_prototipo</strong>. Empieza por el código de tu encargo, sin tu nombre, y sigue con estos apartados:</p><ol><li><strong>Revisión del STL:</strong> la resolución que elegiste, con su cálculo (R, θ y d), y lo que comprobaste en el visor: escala, cara de apoyo y si hacen falta soportes.</li><li><strong>Laminado:</strong> la ficha y la captura de la Vista Previa.</li><li><strong>Validación del G-code:</strong> qué comprobaste en el archivo (<code>START_PRINT</code> y, debajo, <code>M83</code>) y qué te contesté al revisarlo.</li><li><strong>Pieza:</strong> la fotografía, el acabado y la inspección visual.</li><li><strong>Control dimensional:</strong> la tabla con tus dos cotas.</li><li><strong>Seguridad:</strong> el checklist rellenado delante de la K1, fotografiado o escaneado.</li><li><strong>Mejora</strong> para una segunda iteración.</li></ol><p>Pásala a PDF con Archivo → Descargar → Documento PDF. En la tarea <strong>Prototipo impreso en 3D</strong> tienen que quedar tres archivos sueltos, sin comprimir: tu STL, tu G-code y <strong>memoria_prototipo.pdf</strong>. El G-code ya lo subiste para que lo revisara; si después lo cambiaste, sube también el que se imprimió.</p></div>
 </section>
 </div>
 </div>
