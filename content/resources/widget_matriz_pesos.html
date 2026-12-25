@@ -74,7 +74,7 @@ td.crit{font-weight:700;color:var(--chrome-osc)}
     <p class="calculo" id="calculo"></p>
   </section>
 </div>
-<p class="nota">Las puntuaciones son las de la página: didácticas, no datos de ficha. Una decisión es <strong>frágil</strong> si pasar solo 5 puntos de peso de un criterio a otro cambia el ganador.</p>
+<p class="nota">Las puntuaciones son las de la página: didácticas, no datos de ficha. Una decisión es <strong>frágil</strong> si pasar 10 puntos de peso o menos de un criterio a otro cambia el ganador.</p>
 
 <script>
 (function(){
@@ -112,12 +112,12 @@ td.crit{font-weight:700;color:var(--chrome-osc)}
   function totales(pesos){return CAND.map(function(_,c){return pesos.reduce(function(a,p,i){return a+p/100*P[i][c];},0);});}
   function ganador(t){var m=Math.max.apply(null,t);var g=[];t.forEach(function(x,c){if(Math.abs(x-m)<1e-9)g.push(c);});return g;}
   function fragilidad(g){
-    // ¿Cambia el ganador al pasar 5 puntos de un criterio a otro?
-    for(var a=0;a<4;a++)for(var b=0;b<4;b++){
-      if(a===b||w[a]<5) continue;
-      var q=w.slice(); q[a]-=5; q[b]+=5;
+    // ¿Cambia el ganador al pasar 5 o 10 puntos de un criterio a otro? (la página llama «cambio pequeño» a 10 puntos)
+    for(var n=5;n<=10;n+=5)for(var a=0;a<4;a++)for(var b=0;b<4;b++){
+      if(a===b||w[a]<n) continue;
+      var q=w.slice(); q[a]-=n; q[b]+=n;
       var g2=ganador(totales(q));
-      if(g2.length!==g.length||g2[0]!==g[0]) return {de:a,a:b,nuevo:g2};
+      if(g2.length!==g.length||g2[0]!==g[0]) return {de:a,a:b,nuevo:g2,n:n};
     }
     return null;
   }
@@ -142,10 +142,10 @@ td.crit{font-weight:700;color:var(--chrome-osc)}
     if(g.length>1||f){
       v.className="veredicto fragil";
       v.innerHTML="<strong>"+quien+". Decisión frágil.</strong> "+(g.length>1?"Con este reparto no hay un candidato mejor: hace falta un dato o un criterio más.":
-        "Pasar 5 puntos de peso de «"+CRIT[f.de]+"» a «"+CRIT[f.a]+"» "+(f.nuevo.length>1?"provocaría un empate entre "+f.nuevo.map(function(c){return CAND[c];}).join(" y "):"haría ganar a "+CAND[f.nuevo[0]])+". Conviene conseguir un dato mejor antes de cerrar la decisión.");
+        "Pasar "+f.n+" puntos de peso de «"+CRIT[f.de]+"» a «"+CRIT[f.a]+"» "+(f.nuevo.length>1?"provocaría un empate entre "+f.nuevo.map(function(c){return CAND[c];}).join(" y "):"haría ganar a "+CAND[f.nuevo[0]])+". Conviene conseguir un dato mejor antes de cerrar la decisión.");
     }else{
       v.className="veredicto";
-      v.innerHTML="<strong>"+quien+"</strong> con "+coma(margen,2)+" puntos de ventaja sobre "+CAND[orden[1]]+". Ningún cambio de 5 puntos de peso cambia el ganador: la decisión es más estable frente a esa incertidumbre.";
+      v.innerHTML="<strong>"+quien+"</strong> con "+coma(margen,2)+" puntos de ventaja sobre "+CAND[orden[1]]+". Ningún cambio de hasta 10 puntos de peso cambia el ganador: la decisión es más estable frente a esa incertidumbre.";
     }
     document.getElementById("calculo").innerHTML=CAND.map(function(c,k){
       return c+": "+w.map(function(p,i){return coma(p/100,2)+"·"+P[i][k];}).join(" + ")+" = "+coma(t[k],2);
