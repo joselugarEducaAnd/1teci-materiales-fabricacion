@@ -76,8 +76,8 @@
 </style>
 <div class="exe-text">
 <section class="level2" id="s8-seleccion-tecnica">
-<h2>S8 · Selección técnica: de la función a una matriz trazable</h2>
-<div class="marco marco-teoria"><p class="marco-titulo">Qué necesitas decidir</p><p>¿Cómo descartar candidatos inviables y comparar los restantes sin esconder los supuestos de la decisión?</p></div>
+<h2>S8 · Cómo elegir un material con una tabla de puntos</h2>
+<div class="marco marco-teoria"><p class="marco-titulo">Qué vas a hacer hoy y para qué</p><p>Vas a aprender a elegir un material comparando varios con una tabla de puntos, que se llama <strong>matriz de decisión</strong>. Primero ves el método con un caso resuelto, el soporte de un sensor. Después empiezas tu informe, que cuenta para nota, y haces lo mismo con otro producto. En clase lo empiezas; lo que falte de la primera parte lo terminas en casa y lo traes hecho a la S9.</p></div>
 <div class="microcaso"><h3>Caso guía · soporte de un sensor de aula</h3><p>Queremos fabricar
 un soporte pequeño mediante FFF. Debe soportar golpes ocasionales, pesar poco, imprimirse de
 forma fiable con los medios del centro y durar varios cursos. Compararemos tres filamentos
@@ -101,7 +101,7 @@ compensa incumplir un requisito obligatorio.</p>
 <p><strong>Qué fuente vale.</strong> Una fuente sirve si dice quién la publica, de qué material exacto habla y cómo se midió el valor. Cumplen la ficha técnica del fabricante, una norma o los datos de un organismo público o de una asociación técnica. No cumplen una tienda que no enlaza la ficha, un foro, una enciclopedia general ni la respuesta de una IA: pueden llevarte a la fuente, pero no son la fuente. Para encontrar una ficha, busca el nombre del material con «ficha técnica» o, en inglés, <em>technical data sheet</em> (TDS).</p>
 <p><strong>Cómo se cita.</strong> Quién la publica, título del documento, fecha o versión, enlace y día en que la consultaste. Por ejemplo: «Prusa Polymers, <em>Technical Data Sheet: Prusament PETG</em>, sin fecha, enlace, día de consulta».</p>
 <p>Un detalle importante de las fichas de plásticos: la resistencia se mide con probetas fabricadas por <strong>inyección</strong>, un proceso en el que el plástico fundido se empuja a presión dentro de un molde metálico y sale una pieza maciza, sin capas. Una pieza impresa, sobre todo si la carga intenta separar sus capas, aguantará bastante menos. Si comparas un candidato impreso con otro inyectado, sus datos no valen lo mismo. Con los metales pasa algo parecido: una pieza <strong>mecanizada</strong>, tallada arrancando material de una barra, conserva las propiedades de la barra de partida; una impresa o una moldeada, no necesariamente.</p>
-<h3>3. Normalizar y ponderar</h3>
+<h3>3. Poner nota a cada candidato y decidir cuánto vale cada criterio</h3>
 <p>Una matriz no suma directamente gramos, euros y MPa. Cada criterio se transforma a una
 escala común con reglas escritas. Las reglas que dicen qué significa cada nota se llaman <strong>anclajes</strong>. Por ejemplo: 1 = insuficiente o muy alejado del
 objetivo; 3 = cumple de forma aceptable; 5 = desempeño claramente favorable. Cuando menor es
@@ -113,11 +113,11 @@ informe real habría que justificarlas con la ficha de la bobina concreta y con 
 <p>La matriz del caso guía se ha construido en tres pasos. Primero, los <strong>criterios</strong> salen de los requisitos deseables: que aguante golpes, que pese poco, que se fabrique bien con las impresoras del centro y que dure. Segundo, cada criterio recibe un <strong>peso</strong> según lo que importa en este servicio: los golpes y la fabricación cuentan un 30 % cada uno, porque el soporte se golpeará de vez en cuando y tiene que salir bien a la primera; la masa y la durabilidad, un 20 %. Tercero, se puntúa cada candidato de 1 a 5 con los anclajes. En la tabla, cada fila es un criterio; la columna «Peso» dice cuánto cuenta; las columnas de PLA, PETG y ABS son sus notas; y la última dice de dónde sale la nota y qué significa en la escala.</p>
 <table class="tabla-datos"><thead><tr><th>Criterio</th><th>Peso</th><th>PLA</th><th>PETG</th><th>ABS</th><th>De dónde sale la nota</th></tr></thead><tbody>
 <tr><td>Impacto o fallo brusco</td><td>30 %</td><td>2</td><td>4</td><td>5</td><td>ficha o ensayo comparable; 3 = nivel mínimo aceptado</td></tr>
-<tr><td>Masa de la pieza</td><td>20 %</td><td>3</td><td>3</td><td>5</td><td>volumen común y densidad; 5 = menor masa</td></tr>
-<tr><td>Fabricación disponible</td><td>30 %</td><td>5</td><td>4</td><td>2</td><td>medios, seguridad y tasa de éxito del proceso</td></tr>
+<tr><td>Masa de la pieza</td><td>20 %</td><td>3</td><td>3</td><td>5</td><td>calculada con el mismo volumen para los tres; el más ligero tiene un 5</td></tr>
+<tr><td>Fabricación disponible</td><td>30 %</td><td>5</td><td>4</td><td>2</td><td>si tenemos la máquina, si es seguro y si suele salir bien a la primera</td></tr>
 <tr><td>Durabilidad y reparación</td><td>20 %</td><td>2</td><td>4</td><td>3</td><td>ambiente, unión, mantenimiento y vida prevista</td></tr>
 </tbody></table>
-<div class="marco marco-formula"><p class="marco-titulo">Puntuación ponderada</p><p><strong>Total = Σ (peso × puntuación)</strong>. Σ significa «sumar todos los términos». Los pesos se expresan como fracción y deben sumar 1,00.</p><span class="formula-linea">PLA: 0,30·2 + 0,20·3 + 0,30·5 + 0,20·2 = 3,10</span><span class="formula-linea">PETG: 0,30·4 + 0,20·3 + 0,30·4 + 0,20·4 = 3,80</span><span class="formula-linea">ABS: 0,30·5 + 0,20·5 + 0,30·2 + 0,20·3 = 3,70</span><p>Con estos supuestos gana PETG, aunque por poco sobre ABS. El total organiza la decisión; no convierte puntuaciones razonadas en propiedades físicas.</p></div>
+<div class="marco marco-formula"><p class="marco-titulo">Puntuación ponderada</p><p><strong>Total = Σ (peso × puntuación)</strong>. Σ significa «sumar todos los términos». Los pesos se expresan como fracción y deben sumar 1,00.</p><span class="formula-linea">PLA: 0,30·2 + 0,20·3 + 0,30·5 + 0,20·2 = 3,10</span><span class="formula-linea">PETG: 0,30·4 + 0,20·3 + 0,30·4 + 0,20·4 = 3,80</span><span class="formula-linea">ABS: 0,30·5 + 0,20·5 + 0,30·2 + 0,20·3 = 3,70</span><p>Con estos supuestos gana PETG, aunque por poco sobre ABS. El total ayuda a decidir, pero las notas las pone una persona: si una está mal puesta, el total también falla.</p></div>
 <h3>4. Comprobar sensibilidad y decidir</h3>
 <p>Repite el cálculo cambiando el peso o la puntuación de la que menos seguro estés. Lo que sumes a un peso, réstaselo a otro, para que sigan sumando 1,00. En esta unidad, mover un peso hasta 10 puntos (del 30 % al 40 %, por ejemplo) cuenta como un cambio pequeño. Si
 una modificación pequeña cambia el ganador, la decisión es <strong>poco robusta</strong>:
